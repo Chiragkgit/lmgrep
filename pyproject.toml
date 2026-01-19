@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lmgrep"
+version = "0.1.0"
+description = "Local semantic grep for codebases"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = {text = "Apache-2.0"}
+authors = [{name = "lmgrep"}]
+dependencies = [
+  "typer>=0.12",
+  "pydantic>=2.7",
+  "pathspec>=0.12",
+  "watchdog>=4.0",
+  "tree_sitter>=0.21",
+  "tree_sitter_languages>=1.10",
+  "sentence-transformers>=2.7",
+  "torch>=2.2",
+  "hnswlib>=0.8",
+  "numpy>=1.24",
+  "mcp>=1.1",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+fast-hash = ["xxhash>=3.4"]
+pdf = ["pypdf>=4.0"]
+
+[project.scripts]
+lmgrep = "lmgrep.cli:app"
+
+[tool.setuptools]
+packages = ["lmgrep"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
